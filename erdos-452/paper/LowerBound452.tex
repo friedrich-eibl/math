@@ -1,0 +1,287 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[hmargin=28mm,vmargin=26mm]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,microtype}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newcommand{\PP}{\mathcal P}
+\newcommand{\EE}{\mathbb E}
+\newcommand{\ind}{\mathbf 1}
+\newcommand{\dist}[1]{\lVert #1\rVert}
+\title{Consecutive integers with more than $\log\log n$\\ distinct prime divisors}
+\author{Friedrich Eibl}
+\date{}
+\begin{document}
+\maketitle
+\begin{abstract}
+Let $H(x)$ denote the greatest number of consecutive integers in $[x,2x]$
+each having more than $\log\log n$ distinct prime divisors, where $n$
+is the integer in question. We give an argument for a lower bound
+larger by a factor of order $\log\log\log x$ than the disjoint-prime
+Chinese remainder construction. The argument averages over sets of
+primes before estimating the resulting exponential sums. It gives
+only a lower bound for Erd\H os problem 452.
+\end{abstract}
+
+\section{The lower bound}
+Write $\omega(n)$ for the number of distinct prime divisors of $n$.
+Except for $\log_2$, all logarithms are natural. For real $x\ge3$, let $H(x)$ be the largest positive integer $h$ for which some $n\in\mathbb Z$ satisfies
+\[
+ x\le n+1\le n+h\le 2x,\qquad
+ \omega(n+i)>\log\log(n+i)\quad (1\le i\le h).
+\]
+Set $H(x)=0$ if no such $h$ exists.
+The problem asks for the size of $H(x)$ \cite{bloom}. A conventional
+construction \cite{white} assigns $k=\lfloor\log\log(2x)\rfloor+1$
+distinct primes to each of $h$ positions, using the first $kh$ primes
+without repetition. By the prime number theorem \cite{pnt}, the
+logarithm of their product is asymptotic to $kh\log(kh)$ as $kh\to\infty$.
+For any fixed $0<\varepsilon<1$ and
+$h=\lfloor(1-\varepsilon)\log x/(\log\log x)^2\rfloor$, the product
+is therefore $o(x)$. The Chinese remainder theorem supplies a starting
+point in $[x,2x-h]$ satisfying all the divisibilities.
+
+\begin{theorem}\label{main}
+For $c=1/32768$ there exists $x_0$ such that for every real
+$x\ge x_0$,
+\[
+ H(x)\ge c\,\frac{\log x\,\log\log\log x}{(\log\log x)^2}.
+\]
+\end{theorem}
+
+Instead of specifying which position a selected prime must divide,
+we allow it to divide any member of the block. The main difficulty
+is that the product of the selected primes can exceed the length
+of the interval over which the starting point varies. We average
+over the prime choices as well, then isolate a group of large primes
+whose frequencies have controlled denominators.
+
+\section{Choice of primes and weights}
+Let $t$ be the integer determined by $2^{2^t}\le x<2^{2^{t+1}}$. Set
+\begin{align*}
+ s&=\lfloor\log_2(t+1)\rfloor,& J&=1+\lfloor s/2\rfloor,\\
+ m&=\left\lfloor\frac{2^t}{16(t+1)}\right\rfloor,&
+ M&=Jm,\qquad h=\left\lfloor\frac{M}{8(t+1)}\right\rfloor.
+\end{align*}
+For $0\le j<J$ put
+\[
+ b_j=s^3 3^j,\qquad Y_j=2^{t+b_j},\qquad
+ \PP_j=\{p\text{ prime}:Y_j<p\le 4Y_j\},\qquad P_j=|\PP_j|.
+\]
+All estimates below hold for sufficiently large $t$, uniformly in $x$ on
+this scale. The ranges are disjoint, and $h\asymp s2^t/t^2<2^t$ for
+large $t$. Since $b_{J-1}\le s^3(t+1)^{(\log_2 3)/2}=o(t)$; explicitly,
+$64s^6 3^s\le 4^s$ for $s\ge150$ gives
+\begin{equation}\label{bsharp}
+ 8\,b_{J-1}\le t+1\qquad(t\ge 2^{150}),
+\end{equation}
+and this is the only form of ``$b_{J-1}=o(t)$'' used below. The prime
+number theorem gives, uniformly in $j$,
+\begin{equation}\label{supply}
+ P_j\sim\frac{3Y_j}{\log Y_j}\asymp\frac{2^{t+b_j}}t,\qquad
+ \frac{m}{P_j}\le C_0 2^{-b_j}<1
+\end{equation}
+for an absolute $C_0\ge1$. Indeed the least $Y_j$ tends to infinity
+and $\log Y_j\sim t\log 2$ uniformly. (Chebyshev's bound already
+suffices for \eqref{supply}; this is why we use the range $(Y_j,4Y_j]$
+rather than $(Y_j,2Y_j]$. Nothing below depends on the factor $4$
+beyond the value of $Q$.)
+
+Let $\mathcal N=[x,2x-h]\cap\mathbb Z$ and $N=|\mathcal N|\ge x/2$.
+Choose $n$ uniformly in $\mathcal N$ and independently choose
+a uniform $m$-element subset $T_j$ of each $\PP_j$, independently across
+$j$. Write $T=\bigcup_j T_j$. The number of pairs $(n,T)$ is
+$C=N\prod_j\binom{P_j}{m}$.
+
+We use two kinds of weights. The unmarked weights are all $1$.
+For a marked position $i_0$ take $w_{i_0}=1$ and $w_i=4$ elsewhere.
+Define
+\[
+ b=\sum_{i=1}^h w_i,\qquad
+ f_p(n)=p\sum_{i=1}^h w_i\ind_{p\mid n+i},\qquad
+ D_u=[Z^u]\sum_{n,T}\prod_{p\in T}\big(b+(f_p(n)-b)Z\big).
+\]
+Here $[Z^u]$ denotes coefficient extraction. Every $p$ exceeds $h$,
+so at most one summand in $f_p(n)$ is nonzero. We have $D_0=Cb^M$.
+
+\begin{lemma}\label{average}
+Uniformly over the unmarked and all marked weights,
+\[
+ \sum_{u=1}^M \frac{|D_u|}{Cb^M}=o(1/M).
+\]
+\end{lemma}
+
+\section{Proof of Lemma~\ref{average}}
+\subsection{Averaging over the selected sets}
+Write $e(v)=\exp(2\pi\mathrm i v)$. Orthogonality modulo $p$ gives
+\[
+ \frac{f_p(n)}b-1=\sum_{a=1}^{p-1} c_p(a)e(na/p),\qquad
+ c_p(a)=\frac1b\sum_{i=1}^h w_i e(ai/p).
+\]
+In particular $|c_p(a)|\le1$. For $d_a=\min(a,p-a)$ the unweighted
+geometric sum has modulus at most $p/(2d_a)$, since
+$\sin(\pi d_a/p)\ge2d_a/p$. The marked numerator is four times
+the unweighted sum minus $3e(ai_0/p)$. Hence for $p\in\PP_j$,
+\begin{equation}\label{local}
+ L_p:=\sum_{a=1}^{p-1}|c_p(a)|
+ \le b^{-1}\sum_{a=1}^{p-1}(2p/d_a+3)
+ \ll \frac{p\log p}{h}\le 2^{b_j+O(s)}.
+\end{equation}
+The last step uses $b\ge h$, $\log p\asymp t$ and $t^3/s=2^{O(s)}$.
+
+Call a prime active when the term containing $Z$ is chosen.
+An active configuration consists of sets $S_j\subseteq\PP_j$ of sizes
+$r_j\le m$ and one integer $1\le a_p<p$ for each $p\in\bigcup_j S_j$.
+For any fixed $S_j$, the probability of $S_j\subseteq T_j$ is
+\[
+ \rho_j(r_j)=\frac{\binom{P_j-r_j}{m-r_j}}{\binom{P_j}m}
+ =\frac{\binom m{r_j}}{\binom{P_j}{r_j}}
+ \le (m/P_j)^{r_j},
+\]
+by comparing the factors $(m-k)/(P_j-k)$ with $m/P_j$.
+Define
+\[
+ A(v)=\frac1N\sum_{n\in\mathcal N}e(nv),\qquad
+ \theta=\sum_j\sum_{p\in S_j}a_p/p,\qquad
+ W_j=\rho_j(r_j)\prod_{p\in S_j}c_p(a_p).
+\]
+Expanding the product and averaging over the inactive choices gives
+\begin{equation}\label{expansion}
+ \frac{D_u}{Cb^M}=\sum_{\sum_j r_j=u} A(\theta)\prod_jW_j,
+\end{equation}
+where the sum runs over configurations, each counted once.
+We shall use the two bounds
+\begin{align}
+ |W_j|&\le (C_0 2^{-b_j})^{r_j},\label{maximum}\\
+ \sum_{S_j,a}|W_j|&\le\sum_{r=0}^m\binom mr
+       \left(\max_{p\in\PP_j}L_p\right)^r
+ \le 2^{m b_j+O(ms)}.\label{mass}
+\end{align}
+For \eqref{mass}, the number $\binom{P_j}r$ of active sets cancels
+the denominator in $\rho_j(r)$. Now apply \eqref{local} and the binomial theorem.
+
+\subsection{Spacing of the frequencies}
+For any group of ranges consider the corresponding partial sum of
+frequencies, denoted by $\theta'$. Its reduced denominator is
+$q=\prod_{p\text{ active in the group}}p$, since
+$q\theta'\equiv a_p(q/p)\not\equiv0\pmod p$ for each such $p$.
+Thus $\theta'\bmod 1$ determines $q$, the active primes by factorization,
+and each $a_p$ by modular inversion. The empty configuration alone
+gives zero. This injectivity holds even when the sizes $r_j$ vary.
+
+For groups with at most $2m$ active primes,
+\[
+ q\le Q=(4Y_{J-1})^{2m},\qquad
+ \log_2 Q=2m(t+b_{J-1}+2)\le(1/8+o(1))2^t,
+\]
+In particular $Q\le x^{1/6}$. There are at most
+$\sum_{q\le Q}q\le Q^2$ residues modulo one with these denominators,
+and distinct ones have circular distance at least $Q^{-2}$.
+Write $\dist v$ for the distance to the nearest integer.
+The geometric sum gives $|A(v)|\le\min(1,1/(2N\dist v))$,
+with the value $1$ at integers. For any family $\Theta$ of these
+distinct residues and any real $v$,
+\begin{equation}\label{spacing}
+ \sum_{\theta'\in\Theta}|A(v+\theta')|\le 1+2Q^4/x\le2.
+\end{equation}
+Indeed, at most one shifted point lies strictly within $1/(2Q^2)$
+of zero modulo one. Every other term is at most $2Q^2/x$.
+
+\subsection{Summing the nonconstant terms}
+We bound the sum of absolute values of all terms of \eqref{expansion}
+over all positive degrees. With one through $2m$ active primes,
+$\dist\theta\ge1/Q$, so $|A(\theta)|\le Q/x$.
+There are at most $Q^2$ configurations by injectivity and
+$|W_j|\le1$. The total is at most $Q^3/x\le x^{-1/2}$.
+
+For more than $2m$ active primes, take the unique index $j$ such that
+\[
+ \sum_{i>j}r_i<m\le\sum_{i\ge j}r_i.
+\]
+The upper ranges $i\ge j$ contain at most $2m-1$ active primes.
+Fix the lower configurations $i<j$. Their frequency gives a fixed shift
+in \eqref{spacing}. By \eqref{maximum} the product of upper coefficients
+is at most $(C_0 2^{-b_j})^m$. Thus summing over every allowed upper
+configuration costs at most $2(C_0 2^{-b_j})^m$. This bound is valid for
+each fixed lower configuration because any restrictions on the upper
+choices only delete nonnegative terms from \eqref{spacing}.
+
+Summing the lower coefficients by \eqref{mass} gives, for this $j$,
+\[
+ 2(C_0 2^{-b_j})^m\,2^{m\sum_{i<j}b_i+O(Jms)}
+ \le 2^{1-m b_j/2+O(ms^2)}
+ \le 2^{-ms^3/3}.
+\]
+Here $\sum_{i<j}b_i=(b_j-s^3)/2$, $J=O(s)$ and $b_j\ge s^3$.
+Adding over the possible cuts proves
+\[
+ \sum_{u=1}^M\frac{|D_u|}{Cb^M}
+ \le x^{-1/2}+J2^{-ms^3/3}=o(1/M),
+\]
+since $\log_2(MJ)=O(t)$ and $ms^3/t\to\infty$. This proves
+Lemma~\ref{average}.\hfill$\square$
+
+\section{Proof of Theorem~\ref{main}}
+Evaluating the polynomial at $Z=1$ and using Lemma~\ref{average} gives
+\[
+ \tfrac12 Cb^M\le\sum_{n,T}\prod_{p\in T} f_p(n)\le\tfrac32 Cb^M.
+\]
+Give each pair probability proportional to the unmarked product.
+This defines a probability measure supported on pairs for which each
+selected prime divides exactly one member of the block. Let $N_i$
+count the selected primes dividing $n+i$. The ratio of the product
+marked at $i$ to the unmarked product on this support is $4^{M-N_i}$.
+Both products vanish off the support. Dividing the bounds for their
+totals and using $b=4h-3$ and $b=h$, respectively, gives
+\[
+ \Pr(N_i\le t)\le4^t\EE\,4^{-N_i}
+ \le3\cdot4^t\left(1-\frac3{4h}\right)^M
+ \le3\cdot4^t e^{-6(t+1)},
+\]
+where $M/h\ge8(t+1)$. The sum over $h<2^t$ positions tends to zero.
+Thus some pair has $N_i\ge t+1$ for every $i$. The primes are distinct,
+and for $y=n+i$ we have
+\[
+ \log y\le\log(2x)<(2^{t+1}+1)\log 2\le 2^{t+1},
+ \qquad \log\log y<t+1,
+\]
+using $\log 2<4/5$ and $t\ge1$. Consequently $H(x)\ge h$.
+To track the constant, each of the floors defining $m$ and $h$
+retains at least half its argument for large $t$. Thus
+$J2^t\le512h(t+1)^2$. Also $2^{t-1}\le\log x\le2^{t+1}$, so
+$(t+1)/4\le\log\log x\le t+1$ for large $t$. Since $t+1<2^{2J}$,
+we have $\log\log\log x\le2J$. Combining these inequalities gives
+\[
+ \log x\,\log\log\log x\le 4J2^t
+ \le 2048h(t+1)^2\le32768h(\log\log x)^2.
+\]
+This proves Theorem~\ref{main}.\hfill$\square$
+
+\paragraph{Verification and attribution.}
+A Lean~4 formalization \cite{lean,mathlib} proves Theorem~\ref{main}
+in full, including Lemma~\ref{average}, with the ranges $(Y_j,4Y_j]$,
+the explicit threshold $t\ge2^{150}$ and \eqref{bsharp}. Lean reports
+that the final theorem depends only on the standard axioms
+\texttt{propext}, \texttt{Classical.choice} and \texttt{Quot.sound};
+the sources contain no \texttt{sorry}. The only unverified component
+is the formal statement, which encodes $H(x)$ exactly as defined above.
+The code is pinned to Lean \texttt{v4.37.0-rc2} and Mathlib commit
+\texttt{bd28ba33} and is available in the accompanying repository.
+OpenAI ChatGPT generated the argument and the draft; Anthropic Claude
+wrote the complete Lean formalization. Independent review and priority
+checks remain outstanding.
+
+\begin{thebibliography}{9}
+\bibitem{bloom} T. F. Bloom, \emph{Erd\H os Problem \#452},
+\url{https://www.erdosproblems.com/452}.
+\bibitem{white} Erd\H os Problem a Day, \emph{\#452, Round 2},
+26 July 2026, \url{https://erdosproblemaday.com/day/452-omega-loglog-run}.
+\bibitem{lean} L. de Moura and S. Ullrich, \emph{The Lean 4 theorem
+prover and programming language}, CADE-28 (2021), 625--635.
+\bibitem{mathlib} The mathlib Community, \emph{The Lean mathematical
+library}, CPP 2020, 367--381.
+\bibitem{pnt} NIST Digital Library of Mathematical Functions,
+\S27.2, Prime number theorem, \url{https://dlmf.nist.gov/27.2}.
+\end{thebibliography}
+\end{document}
