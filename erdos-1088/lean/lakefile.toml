@@ -1,0 +1,15 @@
+name = "Erdos1088Lean"
+defaultTargets = ["Erdos1088"]
+
+[[require]]
+name = "mathlib"
+git = "https://github.com/leanprover-community/mathlib4"
+rev = "bd28ba337e02cc6e270fa45a6aa4178dd1584864"
+
+[[lean_lib]]
+name = "Erdos1088"
+
+[leanOptions]
+linter.unusedSectionVars = false
+linter.unusedVariables = false
+linter.style.longLine = false
