@@ -1,0 +1,74 @@
+name: erdos-452 Lean verification
+
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - "erdos-452/lean/**"
+      - ".github/workflows/erdos-452-lean.yml"
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 300
+    defaults:
+      run:
+        working-directory: erdos-452/lean
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Install elan
+        run: |
+          curl -sSfL https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh | sh -s -- -y --default-toolchain none
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+
+      - name: Fetch Mathlib and its prebuilt cache
+        run: |
+          lake --version
+          lake exe cache get
+
+      - name: Clean lake build (full log)
+        run: |
+          rm -rf .lake/build
+          set -o pipefail
+          /usr/bin/time -v lake build 2>&1 | tee build.log
+
+      - name: Per-module time and peak memory
+        run: |
+          echo "module  wall_seconds  peak_RSS_MB" > module-resources.txt
+          for f in $(lake env printenv LEAN_PATH >/dev/null; ls Erdos452/*.lean); do
+            m=$(basename "$f" .lean)
+            /usr/bin/time -f "%e %M" -o t.txt lake env lean "$f" > /dev/null 2>&1
+            read secs kb < t.txt
+            echo "$m  $secs  $((kb / 1024))" >> module-resources.txt
+          done
+          sort -k3 -n -r module-resources.txt | column -t | tee module-resources-sorted.txt
+
+      - name: Axiom check
+        run: |
+          set -o pipefail
+          lake env lean CheckAxioms.lean 2>&1 | tee axioms.txt
+          grep -q "depends on axioms: \[propext, Classical.choice, Quot.sound\]" axioms.txt
+          ! grep -rn --include=*.lean -E "\bsorry\b|\badmit\b|^axiom " Erdos452/
+
+      - name: Tampered-statement control (must fail)
+        run: |
+          cp -r Erdos452 /tmp/orig
+          sed -i 's|(1 / 32768 : ℝ)|(1 / 16384 : ℝ)|' Erdos452/Statement.lean
+          grep -n "16384" Erdos452/Statement.lean
+          if lake build > tamper.log 2>&1; then
+            echo "ERROR: tampered statement still builds"; exit 1
+          else
+            echo "OK: tampered statement (c = 1/16384) is rejected by Lean"; grep -m5 "error" tamper.log
+          fi
+          rm -rf Erdos452 && cp -r /tmp/orig Erdos452
+
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: erdos-452-lean-verification
+          path: |
+            erdos-452/lean/build.log
+            erdos-452/lean/module-resources-sorted.txt
+            erdos-452/lean/axioms.txt
+            erdos-452/lean/tamper.log
