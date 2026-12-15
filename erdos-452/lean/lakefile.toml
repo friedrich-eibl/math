@@ -8,3 +8,8 @@ rev = "bd28ba337e02cc6e270fa45a6aa4178dd1584864"
 
 [[lean_lib]]
 name = "Erdos452"
+# The sources are ordinary (non-`module`) Lean files, while Mathlib sets
+# `requiresModuleSystem`. Without this flag Lake 4.37 logs a "consider adding
+# `module`" warning for every import, and the build logs double at each import
+# level until Lake itself crashes with "Stack overflow detected".
+allowNonModules = true

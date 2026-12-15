@@ -37,6 +37,10 @@ lake build
 lake env lean CheckAxioms.lean
 ```
 
+A clean `lake build` completes all jobs, and each module's build trace stays a few KB.
+If you see `Stack overflow detected. Aborting.` from Lake, make sure `lakefile.toml` contains
+`allowNonModules = true` (see the comment there), then delete `.lake/build` and rebuild.
+
 Pinned to Lean `v4.37.0-rc2` and Mathlib commit `bd28ba337e02cc6e270fa45a6aa4178dd1584864`.
 
 ## File map (import order)
