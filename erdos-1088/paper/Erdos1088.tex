@@ -20,8 +20,10 @@
 Call a finite point set rainbow if its unordered pairs have pairwise distinct
 distances, and let $f_d(n)$ be the least number of points in $\R^d$ that
 guarantees a rainbow $n$-point subset. Erd\H os asked whether
-$\log f_d(n)=o(d)$ for every fixed $n$. We show $f_d(n)\le 2^{C_n\sqrt d}$,
-which answers the question affirmatively. The argument combines a
+$\log f_d(n)=o(d)$ for every fixed $n$. Howe, Huffman, Kohlmeyer and Kruer
+answered this affirmatively with $f_d(n)\le2^{O_n(\sqrt d\log d)}$. We remove
+the logarithmic factor, proving $f_d(n)\le 2^{C_n\sqrt d}$, and add one point
+to the known lower-bound construction. The argument combines a
 discrepancy-type halving lemma for low-rank matrices, a potential function
 that crosses the gaps between the possible values of a matrix, a rectangle
 theorem for bounded-rank matrices covered by row and column functions, and a
@@ -41,7 +43,9 @@ For every fixed \(n\ge3\) there is a constant \(C_n\) such that, for all \(d\ge1
 Writing \(s=\binom n2-1\), we also have \(f_d(n)\ge\binom{d+1}{s}+2\) for \(d\ge s\).
 \end{theorem}
 
-\noindent The upper bound gives an affirmative answer since \(C_n\sqrt d/d\to0\).
+\noindent Since \(C_n\sqrt d/d\to0\), the upper bound again gives the affirmative
+answer to Erd\H os's question, which was first obtained in \cite{hhkk}. What is new
+here is the removal of the logarithmic factor and the extra point in the lower bound.
 The order of growth remains undetermined, even as between polynomial and
 superpolynomial growth for general fixed \(n\).
 
@@ -415,8 +419,8 @@ bound. No such stronger rectangle theorem is assumed here.
 
 
 \section{Formal verification}\label{sec:lean}
-Theorem~\ref{main}, both bounds, and the resulting answer
-$\log_2 f_d(n)=o(d)$ to Erd\H os's question, are proved in Lean~4 with
+Theorem~\ref{main}, both bounds, and the consequence
+$\log_2 f_d(n)=o(d)$ (first proved in \cite{hhkk}), are proved in Lean~4 with
 Mathlib (directory \texttt{lean/}). The formal statements are
 \begin{itemize}
 \setlength{\itemsep}{2pt}

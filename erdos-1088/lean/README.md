@@ -3,7 +3,7 @@
 **Results checked by Lean:**
 
 * `Erdos1088.upperBound_main : Erdos1088.UpperBoundStatement` (f_d(n) ≤ 2^{C_n √d})
-* `Erdos1088.erdosQuestion_main : Erdos1088.ErdosQuestionStatement` (log₂ f_d(n) = o(d), Erdős's question)
+* `Erdos1088.erdosQuestion_main : Erdos1088.ErdosQuestionStatement` (log₂ f_d(n) = o(d); first proved by Howe–Huffman–Kohlmeyer–Kruer with 2^{O(√d log d)})
 * `Erdos1088.lowerBound_main : Erdos1088.LowerBoundStatement` (f_d(n) ≥ C(d+1, s) + 2)
 
 ```
@@ -26,7 +26,7 @@ The statements are in `Erdos1088/Statement.lean`. Read this file to confirm they
 * `ErdosQuestionStatement`: for every `n` and `ε > 0` there is `d₀` such that for all `d ≥ d₀`, every `X ⊆ ℝ^d` with `|X| ≥ 2^{εd}` contains a rainbow `n`-subset.
 * `LowerBoundStatement`: for `n ≥ 3` and `d ≥ s = C(n,2) − 1` there is a set of `C(d+1, s) + 1` points in `ℝ^d` with no rainbow `n`-subset.
 
-This is Theorem 1 of `paper/Erdos1088.tex`, together with its corollary that answers Erdős's question.
+This is Theorem 1 of `paper/Erdos1088.tex`, together with its `o(d)` corollary. The `o(d)` answer itself was first obtained by Howe, Huffman, Kohlmeyer and Kruer with `2^{O(√d log d)}`; the new content is the `√d` bound without the log factor and the extra point in the lower bound.
 
 ## Deviations from the paper
 
