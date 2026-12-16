@@ -1,0 +1,439 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[hmargin=28mm,vmargin=26mm]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,mathtools,microtype}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\rad}{\operatorname{rad}}
+\newcommand{\step}[1]{\par\smallskip\noindent\textbf{#1.}\enspace}
+\title{Upper bounds for progressions of consecutive\\ powerful numbers: Erd\H os problem 938}
+\author{Friedrich Eibl}
+\date{}
+\begin{document}
+\maketitle
+\begin{abstract}
+Let $A(X)$ count the arithmetic progressions formed by three consecutive
+powerful numbers with last term at most $X$. Erd\H os asked whether $A(X)$
+is bounded. The trivial bound is $A(X)\ll X^{1/2}$. We show
+$A(X)\ll X^{9/20}$, and $R(X)\ll X^{2/5}$ for the progressions that cannot
+be divided by a square, and that $A$ is unbounded if and only if $R$ is.
+A determinant method improves the first bound to $A(X)\ll_\eps X^{27/64+\eps}$,
+and the $abc$ conjecture gives $A(X)\ll_\eps X^\eps$. We also exclude
+obstructions of a restricted shape in the gaps of a Pell family of
+candidates, and extend the known list of examples to $643$ triples in
+$40$ rational scaling classes below $10^{36}$. Theorem~\ref{main} and
+Proposition~\ref{abc} have been formally verified in Lean~4 with Mathlib
+(Section~\ref{sec:lean}).
+\end{abstract}
+
+\noindent A positive integer is \emph{powerful} if every prime factor divides
+it at least twice. Let $n_1<n_2<\cdots$ be the powerful numbers. Erd\H os asked
+whether only finitely many three consecutive terms $n_k,n_{k+1},n_{k+2}$
+form an arithmetic progression \cite{problem}. Van Doorn constructed
+infinitely many three-term progressions of powerful numbers with step close
+to the largest possible, and conjectured that the consecutive ones grow
+logarithmically \cite{vd}. Write a progression as $x,\,x+d,\,x+2d$ with
+$d>0$ and middle term $m=x+d$, and let $A(X)$ count the consecutive ones
+with $x+2d\le X$.
+
+Every powerful number is uniquely $a^2b^3$ with $b$ squarefree, since $b$
+is the product of the primes of odd exponent. For a progression
+$n_i=a_i^2b_i^3$ ($i=0,1,2$) put $k=\gcd(a_0,a_1,a_2)$. We call it
+\emph{reduced} if $k=1$, and let $R(X)$ count the reduced ones.
+Equivalently, no $k>1$ has $k^2$ dividing all three terms with all three
+quotients powerful (Lemma~\ref{rep}).
+
+\begin{theorem}\label{main}
+\[
+  \boxed{\quad R(X)\ll X^{2/5},\qquad A(X)\ll X^{9/20}.\quad}
+\]
+Moreover, $A$ is unbounded if and only if $R$ is unbounded.
+\end{theorem}
+
+\begin{theorem}\label{det}
+For every $\eps>0$, $A(X)\ll_\eps X^{27/64+\eps}$.
+\end{theorem}
+
+\begin{proposition}\label{abc}
+Assume the $abc$ conjecture. Then $A(X)\ll_\eps X^{\eps}$ for every $\eps>0$.
+\end{proposition}
+
+\noindent These bounds allow both a bounded and a slowly growing $A$.
+Section~\ref{sec:pell} proves a separate result about the gaps in a Pell
+family of candidates, and Section~\ref{sec:comp} describes the computation.
+
+\step{Relation to previous work}
+We found no earlier upper bound for $A(X)$ beyond the trivial one, which
+counts powerful numbers up to $X$. Chan \cite{chan} bounds the step of a
+progression of powerful numbers, and under $abc$ shows that it is at least
+$m^{1/2-\eps}$. Van Doorn \cite{vd} listed the $18$ consecutive triples
+below $10^{14}$. Arevalo's census \cite{arevalo} found $346$ below $10^{19}$
+in $16$ scaling classes. Andrei \cite{andrei} enumerated all $521$ below
+$10^{23}$, found the first triples containing no square, and listed $95$
+more beyond $10^{23}$. Our computation agrees with his list wherever both
+apply, and adds $28$ triples in $4$ new classes (Section~\ref{sec:comp}).
+The determinant estimate in Section~\ref{sec:det} follows the approximate
+determinant method used by Reuss \cite{reuss} for consecutive square-full
+numbers. The argument was first drafted with ChatGPT.
+
+\section{Representation, step bound and reduction}
+
+\begin{lemma}\label{rep}
+Let $n=a^2b^3$ be powerful with $b$ squarefree and let $k\ge1$. Then
+$k^2\mid n$ with $n/k^2$ powerful if and only if $k\mid a$, and in that case
+$n/k^2=(a/k)^2b^3$.
+\end{lemma}
+
+\begin{proof}
+If $k\mid a$ the quotient is $(a/k)^2b^3$, which is powerful. Conversely,
+write $n/k^2=a'^2b'^3$. Then $n=(ka')^2b'^3$ and uniqueness gives $a=ka'$.
+\end{proof}
+
+\step{Step bound} Let $s=\lfloor\sqrt{m-1}\rfloor$. The square $s^2<m$ is
+powerful, so consecutivity forces $s^2\le x$. Since $m\le(s+1)^2$ this gives
+$d\le 2s+1$, hence
+\begin{equation}\label{stepb}
+ d\le 2\sqrt m+1\le 3\sqrt m,\qquad 2d\le m\quad(m\ge36).
+\end{equation}
+
+\step{Reduction} Let $k=\gcd(a_0,a_1,a_2)$. Then $k^2$ divides $x$ and $m$,
+hence $d$. By Lemma~\ref{rep}, dividing by $k^2$ leaves powerful numbers with
+the same $b_i$ and with $\gcd(a_i/k)=1$. They are consecutive, since any
+powerful number between them would stay powerful and between the original
+terms after multiplication by $k^2$. As $k^2\le d\le 2\sqrt X+1$,
+\begin{equation}\label{red}
+ A(X)\le\sum_{k\le (2\sqrt X+1)^{1/2}}R(X/k^2).
+\end{equation}
+For a fixed reduced progression $(x_0,d_0)$, every lift $(k^2x_0,k^2d_0)$
+satisfies $k^2d_0\le 2k\sqrt{x_0+d_0}+1$ by \eqref{stepb}, so each reduced
+progression has finitely many lifts.
+
+\section{The spacing lemma}
+
+\begin{lemma}\label{spacing}
+Let $M\ge36$ and $r=\lfloor\sqrt M\rfloor$. Two consecutive progressions with
+middle terms in $[M,2M)$, the same $(b_0,b_1,b_2)$, the same $k$, and the same
+bucket $\lfloor 2dr/m\rfloor$ coincide. The bucket takes at most $7$ values.
+\end{lemma}
+
+\begin{proof}
+Write primes for the second progression and put
+$P_i=a_ia_i'b_i^3$, so that $P_i^2=n_in_i'$. Let
+\[
+ L=2P_1-P_0-P_2,\quad \alpha=mm'-dd',\quad \beta=P_0P_2,\quad E=md'-m'd.
+\]
+Then $P_0^2+P_2^2=2(mm'+dd')$ and $\beta^2=(m^2-d^2)(m'^2-d'^2)$, which give
+the identities
+\[
+ L(2P_1+P_0+P_2)=2(\alpha-\beta),\qquad (\alpha-\beta)(\alpha+\beta)=E^2.
+\]
+Since $\alpha\ge0$ we get $\beta\le\alpha$ and $L\ge0$. The integer $L$ is even,
+because $P_0+P_2\equiv P_0^2+P_2^2\equiv0\pmod 2$. By \eqref{stepb},
+$\alpha,\beta\ge\frac34mm'$. Equal buckets give $2r|dm'-d'm|<mm'$, so
+$4r^2E^2<(mm')^2$. Combining,
+\[
+ 36L^2(mm')^3\le\bigl(L\cdot2P_1\cdot 3mm'\bigr)^2\le\bigl(L(2P_1+P_0+P_2)\cdot2(\alpha+\beta)\bigr)^2
+ =16E^4<\frac{(mm')^4}{r^4},
+\]
+so $36L^2r^4<mm'<4M^2<64r^4$, using $M<4r^2$. Hence $L^2<2$ and $L=0$.
+Then $\alpha=\beta$, so $E=0$ and the progressions are proportional. With
+equal $b_i$, proportionality gives $a_ia_0'=a_i'a_0$ for all $i$, and equal
+$\gcd$s give $a_i=a_i'$. For the number of buckets, $d\le2s+1$ with $s^2<m$
+and $r^2\le m$ give $2dr\le 4sr+2r\le6m$.
+\end{proof}
+
+\section{Counting reduced progressions}\label{sec:R}
+Fix $M\ge36$ and consider reduced progressions with $M\le m<2M$. All terms
+are below $4M$. Put $Y=M^{1/5}$ and $T=M^{1/4}$.
+
+\step{Large squarefree parts} A progression is determined by any one of its
+terms and the position of that term. The pairs $(a,b)$ with $a^2b^3<4M$ and
+$b>Y$ number at most
+\[
+ \sum_{b>Y}\frac{2\sqrt M}{b^{3/2}}\le 4\sqrt2\,\sqrt{M/Y}\ll M^{2/5},
+\]
+by the telescoping bound $b^{-3/2}\le2\bigl((b-1)^{-1/2}-b^{-1/2}\bigr)$.
+
+\step{Two large parts} Suppose all $b_i\le Y$ and $b_ib_j>T$ for some
+$i\ne j$; write $b=b_i$, $c=b_j$. The ratio $q=a_i/a_j$ determines the
+progression. Indeed $n_in_j'=n_i'n_j$ with $i\ne j$ forces $xd'=x'd$, so the
+progressions are proportional. Then $b_l=b_l'$ for every $l$ by uniqueness of
+the representation, and reducedness gives equality as in
+Lemma~\ref{spacing}. Since $|n_i/n_j-1|\le 4d/m\le 12/\sqrt M$, the ratio
+satisfies $|q-z|\le 12z/\sqrt M$ with $z=(c/b)^{3/2}$. Its denominator is
+at most $2\sqrt M\,c^{-3/2}$, and distinct fractions with denominators at most
+$Q$ differ by at least $Q^{-2}$. So for fixed $b,c$ there are at most
+\[
+ 1+\frac{96\sqrt M}{(bc)^{3/2}}
+\]
+progressions. Summing over $b,c\le Y$ with $bc>T$, and using
+$(bc)^{-3/2}\le T^{-2/5}(bc)^{-11/10}$ there, gives
+$\ll Y^2+\sqrt M\,T^{-2/5}=2M^{2/5}$.
+
+\step{Small parts} If all three products $b_ib_j\le T$, then
+$b_0b_1b_2\le T^{3/2}=M^{3/8}$. By Rankin's trick the number of such triples
+is at most $(M^{3/8})^{16/15}\zeta(16/15)^3\ll M^{2/5}$. Lemma~\ref{spacing}
+with $k=1$ leaves at most $7$ progressions for each triple.
+
+\begin{proof}[Proof of Theorem~\ref{main}]
+The three cases give $O(M^{2/5})$ reduced progressions in each dyadic block,
+and summing over $M=2^j\le X$ gives $R(X)\ll X^{2/5}$. Then \eqref{red} gives
+\[
+ A(X)\ll\sum_{k\le (3\sqrt X)^{1/2}}\Bigl(\frac{X}{k^2}\Bigr)^{2/5}
+ \ll X^{2/5}\bigl(X^{1/4}\bigr)^{1/5}=X^{9/20}.
+\]
+If $R$ is bounded, there are finitely many reduced progressions, each with
+finitely many lifts, so $A$ is bounded. The converse holds since $R\le A$.
+\end{proof}
+
+\section{Rational points close to a curve}\label{sec:det}
+To improve the exponent we use the fact that a large multiplier forces two
+reduced fractions to lie unusually close to the curve $y=\lambda x^{3/2}$.
+
+Let $B_0,B_1,C_0,C_1\ge1$ be powers of two, $P=B_0B_1$, $Q=C_0C_1$. Consider
+pairs of primitive positive vectors $u=(u_0,u_1)$, $v=(v_0,v_1)$ with
+$u_i\in[B_i,2B_i)$, $v_i\in[C_i,2C_i)$ and put
+\[
+ x=\frac{u_1/B_1}{u_0/B_0},\qquad y=\frac{v_1/C_1}{v_0/C_0}.
+\]
+Assume $P,Q\ll M^{5/16}$ and $|y-f(x)|\le\delta=CM^{-1/2}$ with
+$f(x)=\lambda x^{3/2}$, $0<c_0\le\lambda\le c_1$. Write $T=\min(P,Q)$ and
+$D=\max\{M^{1/6},(PQ)^{2/3}M^{-1/6}\}$.
+
+\begin{lemma}\label{curve}
+The number of such pairs is
+\[
+ \ll_\eps M^\eps\Bigl[D\bigl(1+TM^{-1/4}\bigr)+\sqrt{PQ}\,M^{-1/24}\Bigr].
+\]
+\end{lemma}
+
+\begin{proof}
+Distinct $x$ are separated by $1/(4P)$ and distinct $y$ by $1/(4Q)$, so both
+coordinates are injective and the $x$-spacing is $\gg1/T$. Partition the
+$x$-range into $O(D)$ intervals of length $\ell=c/D$. In one interval the
+determinant of any four rows $(1,x,y,xy)$ is zero or at least
+$1/(256(PQ)^2)$ in absolute value, by clearing denominators. Column
+operations from the left endpoint $x_*$ give columns of sizes
+$O(1),O(\ell),O(\ell^2),O(\ell^3+\delta)$, so the determinant is
+$O(\ell^6+\delta\ell^3)$. Since $D\ge(PQ)^{1/3}$ and
+$D\ge(PQ)^{2/3}M^{-1/6}$, it vanishes for small $c$. Hence each interval
+carries a nonzero primitive relation $\sum a_{ij}u_iv_j=0$.
+
+An interval without three $x$ pairwise separated by $K\sqrt\delta$ contributes
+$O(1+TM^{-1/4})$. For the others put $H=\max|a_{ij}|B_iC_j/\sqrt{PQ}$ and
+normalize to $F(x)=r_{00}+r_{10}x+r_{01}f(x)+r_{11}xf(x)$ with
+$|F|\ll\delta$ at each point. Divided differences at three separated points
+show that $F,F',F''$ are small at a common point; exact vanishing would make
+the summands proportional to $(-1,5,-5,1)$, so by compactness all $|r_{ij}|$
+and $|\det r|$ are bounded below. Thus $|\det a|\asymp H^2$, and the relation
+is unique up to sign.
+
+For one relation let $A$ be $a$ multiplied by a quarter turn. Then $Av=gu$ with
+$g\mid\det A$. Two points with the same $|g|$ have $|g|\mid\det(v,v')$ and
+$(|\det A|/|g|)\mid\det(u,u')$, by the Smith form of $A$ (its entries are
+coprime). Hence $|x-x'||y-y'|\gg H^2/(PQ)$ and the $x$-spacing is
+$\gg H/\sqrt{PQ}$, at a divisor cost $O_\eps(M^\eps)$. For $H>M^{1/24}$ this
+gives $O_\eps(M^\eps(D+\sqrt{PQ}M^{-1/24}))$. For $H\in[J,2J)$ with
+$J\le M^{1/24}$ there are $O(J^4)$ relations. Writing $x=z^2$, $F$ is a
+polynomial in $z^0,z^2,z^3,z^5$, so its sublevel set $\{|F|\ll\delta\}$ has
+$O(1)$ components of total length $O(\delta^{1/3})$, by divided differences
+and the Vandermonde determinant of the four exponents. Summing
+$J^4(1+\sqrt{PQ}M^{-1/6}/J)$ gives $O(M^{1/6}+\sqrt{PQ}M^{-1/24})$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{det}]
+Take $Y=M^{5/32}$ in the large-part estimate, which contributes
+$O(M^{27/64})$. Choose the positions $i,j$ of the two largest $b$ and factor
+$(b_i,b_j)=g(u_0,u_1)$ and $(a_j,a_i)=h(v_0,v_1)$ with primitive vectors,
+in dyadic boxes with $g\in[G,2G)$, $h\in[J,2J)$, and put $W=G^{3/2}J$. There are
+$O(\log^6M)$ boxes. Since $g^3h^2$ divides $|i-j|d\le2d$ and $n_i,n_j\asymp M$,
+\begin{equation}\label{box}
+ W\ll M^{1/4},\qquad W^2P^{3/2}Q\asymp M,\qquad G^2P\le M^{5/16}.
+\end{equation}
+Each pair of vectors yields $O(W)$ progressions. Moreover
+\[
+ y=\lambda x^{3/2}\sqrt{n_i/n_j},\qquad \lambda=(C_0/C_1)(B_1/B_0)^{3/2}\asymp1,
+\]
+so $|y-\lambda x^{3/2}|\ll M^{-1/2}$.
+
+If $WP\le M^{27/64}$, counting $x$ and then $y$ gives
+$\ll WP+\sqrt M/(W\sqrt P)$, which suffices when $W\sqrt P\ge M^{5/64}$.
+Otherwise there are $O(G^3P^{3/2})$ triples $(b_0,b_1,b_2)$ and $k\le h<2J$,
+so Lemma~\ref{spacing} gives $O((W\sqrt P)^3)$.
+
+If $WP>M^{27/64}$, then \eqref{box} gives $M^{11/64}\ll P\le M^{5/16}$ and
+$Q\asymp M\sqrt P/(WP)^2\ll M^{5/16}$, so Lemma~\ref{curve} applies. First,
+$W\sqrt{PQ}M^{-1/24}\ll M^{1/2-1/24}P^{-1/4}\le M^{27/64}$. If
+$PQ\le M^{1/2}$ then $WD(1+TM^{-1/4})\ll M^{1/4+1/6}$. Otherwise
+$WD\ll M^{1/2}(WP)^{-1/3}\ll M^{23/64}$ and $TM^{-1/4}\ll M^{1/16}$. Summing
+over boxes and dyadic blocks proves the theorem.
+\end{proof}
+
+\section{A consequence of the abc conjecture}\label{sec:abc}
+We use the classical form: for every $\rho>0$ there is $K_\rho$ with
+$c^{1-\rho}\le K_\rho\rad(abc)$ for coprime positive $a+b=c$. The proof below
+uses it only as a hypothesis (compare \cite{chan}).
+
+\begin{proof}[Proof of Proposition~\ref{abc}]
+Let $g=\gcd(m,d)$, $H=m/g$, $D=d/g$, $u=H-D$, $v=H+D$. Then $g=\gcd(n_0,n_1)$
+is powerful, $n_0=gu$, $n_1=gH$, $n_2=gv$, and $uv+D^2=H^2$ with coprime
+summands. Thus
+\begin{equation}\label{abcineq}
+ H^{2-2\rho}\le K_\rho\rad(uvD^2H^2)\le K_\rho\rad(uvH)\,D.
+\end{equation}
+A prime dividing $uvH$ exactly once divides $g$, since the terms $gu,gH,gv$
+are powerful. Hence $\rad(uvH)^2\le uvH\rad(g)\le H^3\sqrt g$. Also
+$gD^2\le9H$ by \eqref{stepb}. Raising \eqref{abcineq} to the fourth power
+gives $g\le 81K_\rho^4H^{8\rho}$. Next, $\rad(uvH)\le\prod_i\rad(n_i)\le\prod_ia_ib_i$
+and $(\prod a_ib_i)^2\,b_0b_1b_2=n_0n_1n_2\le8m^3$, so squaring \eqref{abcineq}
+gives $b_0b_1b_2\le72K_\rho^2g^2H^{4\rho}\ll H^{20\rho}$. Finally $k^2\mid g$.
+In each dyadic block, Lemma~\ref{spacing} leaves one progression for each
+choice of $(b_0,b_1,b_2)$, $k$ and bucket, so $A(X)\ll_\rho X^{45\rho}$.
+\end{proof}
+
+\section{Excluding powers throughout the Pell gaps}\label{sec:pell}
+Write $U=24+5\sqrt{23}$ and $T_n=U^n/2$. For $n=23r$ with $r$ odd put
+$x+y\sqrt{23}=(5+\sqrt{23})U^{(n-1)/2}$. This is the parameter-$23$ version of
+the construction of \cite{vd}. Then $x^2-23y^2=2$, and since
+$(5+\sqrt{23})^2=2U$ the binomial theorem gives
+$2^{(n-1)/2}y\equiv n5^{n-1}\pmod{23}$, so $23\mid y$. Hence
+$(x-2)^2,(x-1)^2,x^2-2$ is a progression of powerful numbers, and
+$x^2=T_n+1+1/(4T_n)$. Both gaps lie below $T_n$ within $O(\sqrt{T_n})$.
+
+\begin{theorem}\label{pell}
+Fix a finite set of primes $S$ and $0<\eta<1/6$. For all sufficiently large
+odd $n$ there is no integer $N=sz^j$ with $T_n-T_n^{2/3-\eta}<N<T_n$, $j\ge3$,
+and every prime factor of $s$ in $S$. In particular no $a^2b^3$ with $a$
+supported on $S$ lies in these gaps.
+\end{theorem}
+
+\begin{proof}
+\emph{Bounding the exponent.} Enlarge $S$ to contain $2$ and absorb the
+$S$-part of $z$ into $s$. Then
+\[
+ 0<\Lambda=n\log U-\sum_{p\in S}v_p(2s)\log p-j\log z=\log(T_n/N)\ll T_n^{-1/3-\eta}.
+\]
+If $z=1$, Matveev's lower bound \cite{matveev} gives $\log\Lambda\ge-C_S\log(2n)$,
+a contradiction. Otherwise, with $L=\log z$ and all coefficients $O(n)$,
+Matveev's bound gives $-C_SL\log(2+n/L)\le\log\Lambda\le-cn$. So $n/L$ is
+bounded, and so is $j\le n\log U/L$.
+
+\emph{A fixed exponent.} Passing to a subsequence, fix $j$, reduce to $j$ odd
+or $j=4$, fix one of finitely many $s$, and fix $e=n\bmod j$, $n=jl+e$. With
+$\alpha=(U^e/(2s))^{1/j}$ we get $0<\alpha U^l-z\ll T_n^{-\eta}$. Writing
+$U^l=A+B\sqrt{23}$, the linear forms $A+B\sqrt{23}$, $A-B\sqrt{23}$,
+$\alpha(A+B\sqrt{23})-z$ have product $O(T_n^{-\eta})$ at $(A,B,z)$, so the
+Subspace Theorem \cite{schmidt,evertse} gives a fixed rational relation on an
+infinite subsequence. It must involve $z$, since $A/B\to\sqrt{23}$, so
+$z=\beta U^l+\bar\beta U^{-l}$ with $\beta\in\mathbb Q(\sqrt{23})$, and
+$\beta=\alpha$. For odd $j$, $\bar\beta^j=U^{-e}/(2s)>0$ gives $z>\alpha U^l$, a
+contradiction. For $j=4$ the norm makes $\sqrt{2s}$ rational and then
+$\sqrt U\in\mathbb Q(\sqrt{23})$, which is false as $\sqrt U=(5+\sqrt{23})/\sqrt2$.
+\end{proof}
+
+\noindent Taking $S$ to be the primes up to $B$, any obstruction $a^2b^3$ at a
+large enough index needs a prime $p>B$ dividing $a$ to an exponent not
+divisible by three. The threshold depends on $B$, so this gives no growing
+lower bound for $A(X)$. A similar application of the Subspace Theorem shows
+that for fixed squarefree $b\notin\{1,23\}$, real algebraic $t$ and $\eps>0$,
+only finitely many Pell indices admit $|a^2b^3-(x^2-tx)|\le x^{1-\eps}$.
+
+\section{Computation}\label{sec:comp}
+Two progressions are in the same class if one is a rational multiple of the
+other. Each class has an integer root $(h-e,h,h+e)$ with $\gcd(h,e)=1$, and its
+integer members are $j(h-e,h,h+e)$. By \eqref{stepb},
+$j\le\lfloor(4h-1)/e^2\rfloor$; $j$ must be powerful; and a prime occurring
+once in some root entry must divide $j$, so its square does. For the $40$
+roots found, this leaves $1921$ candidates. For $1278$ of them we exhibit an
+intervening $a^2b^3$, and the other $643$ are certified consecutive by
+counting all representations in the closed interval $[x,x+2d]$:
+\[
+ F(T)=\sum_{b\le B}\Bigl\lfloor\sqrt{T/b^3}\Bigr\rfloor+
+ \sum_{a\le\sqrt{T/(B+1)^3}}\Bigl(\Bigl\lfloor\sqrt[3]{T/a^2}\Bigr\rfloor-B\Bigr),
+\]
+with $B\approx\frac32 y^{1/5}$ and exact integer roots. The certificates
+\texttt{witnesses.txt} and \texttt{excluded.txt} are checked by
+\texttt{verify.cpp} and \texttt{check.py} in the \texttt{computation}
+directory. The roots were found by continued fractions on diagonal conics
+and by a second parametrization; neither search is exhaustive.
+
+\begin{center}
+\renewcommand{\arraystretch}{1.2}
+\begin{tabular}{lrrrrrrrr}
+\hline
+$X$ & $10^{19}$ & $10^{20}$ & $10^{22}$ & $10^{24}$ & $10^{26}$ & $10^{30}$ & $10^{33}$ & $10^{36}$\\
+\hline
+Triples &346&451&483&553&571&602&638&643\\
+Classes &16&17&22&25&28&32&36&40\\
+\hline
+\end{tabular}
+\end{center}
+
+\noindent Below $10^{23}$ the $40$ classes contain $520$ of the $521$ triples
+found by Andrei's exhaustive search \cite{andrei}. The missing triple,
+$(47359494788156071975692,\dots)$, is alone in its class. Of the $643$
+triples, $615$ appear in Andrei's lists; the other $28$ are new, $19$ of them
+in $4$ classes not in his lists. The pairwise coprime triple
+\[
+ \bigl(7^3\cdot103327055841^2,\ 2^3\cdot676575273047^2,\ 1913643854219^2\bigr)
+\]
+and the squareless classes with least members of centre
+$42230465774654936724$ (multiplier $174^2$) and
+$414733275605497651675286029224147864$ ($26^2$) are already in his list; the
+class with centre $402289094230301557516409833500$ ($10570^2$) has other
+members there. In these three roots every prime of the multiplier occurs once
+in some entry, so the multiplier is forced and the listed members are the
+least powerful members of their classes. Together the $643$ triples give
+$A(10^{36})\ge643$.
+
+\section{Formal verification}\label{sec:lean}
+Theorem~\ref{main} and Proposition~\ref{abc} are proved in Lean~4 with Mathlib
+(directory \texttt{lean/}). The formal statements are
+\begin{itemize}
+\setlength{\itemsep}{2pt}
+\item \texttt{RBoundStatement}: there is $C$ with $R(X)\le CX^{2/5}$ for all $X$;
+\item \texttt{ABoundStatement}: there is $C$ with $A(X)\le CX^{9/20}$ for all $X$;
+\item \texttt{UnboundedIffStatement}: $A$ is unbounded if and only if $R$ is;
+\item \texttt{ABCBoundStatement}: the statement \texttt{ABC} of the classical
+$abc$ conjecture implies that for every $\eps>0$ there is $C$ with
+$A(X)\le CX^\eps$.
+\end{itemize}
+Here \texttt{Powerful}, \texttt{ConsecAP}, \texttt{Reduced}, $A$ and $R$ are
+defined directly from the problem, with reducedness as in the
+characterization of Lemma~\ref{rep}. All four theorems depend only on Lean's
+standard axioms (\texttt{propext}, \texttt{Classical.choice},
+\texttt{Quot.sound}); $abc$ enters only as the hypothesis \texttt{ABC}.
+
+The formal proofs follow Sections 1--3 and~\ref{sec:abc}, with explicit
+constants: $70000\,M^{2/5}$ per dyadic block and $(5184+C_K)X^{44\rho}$ per
+block under $abc$. The spacing lemma uses the integer identity above rather
+than angles, logarithmic sums are replaced by Rankin's trick, and the
+reduction uses $k\le\lfloor(2\lfloor\sqrt X\rfloor+1)^{1/2}\rfloor$.
+Theorem~\ref{det} (Sections~\ref{sec:det}), Theorem~\ref{pell}, which relies on
+Matveev's theorem and the Subspace Theorem, and the computation of
+Section~\ref{sec:comp} are not formalized; the computation is checked by the
+two independent programs described there.
+
+\begingroup\small
+\begin{thebibliography}{9}
+\bibitem{problem} T. Bloom, ed., \href{https://www.erdosproblems.com/938}{Erd\H os Problems, no.~938}.
+\bibitem{vd} W. van Doorn, \href{https://arxiv.org/abs/2605.06697}{Three-term arithmetic progressions of consecutive powerful numbers},
+arXiv:2605.06697, 2026.
+\bibitem{chan} T. H. Chan, \href{https://arxiv.org/abs/2210.00281}{Arithmetic progressions among powerful numbers},
+\emph{J. Integer Seq.} \textbf{26} (2023), Article 23.1.1.
+\bibitem{arevalo} F. Arevalo, \href{https://fabianarevalo.com/powerful-progressions}{A census of consecutive powerful numbers, to $10^{19}$},
+research note, 5 August 2026.
+\bibitem{andrei} I. R. Andrei, \href{https://github.com/IulianRobert94/erdos938-consecutive-powerful-ap}{Erd\H os problem \#938: all three-term progressions of consecutive powerful numbers below $10^{23}$},
+GitHub repository, 5 December 2026.
+\bibitem{reuss} T. Reuss, \href{https://arxiv.org/abs/1212.3150}{Pairs of $k$-free numbers, consecutive square-full numbers},
+arXiv:1212.3150v2, 2014.
+\bibitem{matveev} E. M. Matveev, An explicit lower bound for a homogeneous rational linear form in the logarithms of algebraic numbers.~II,
+\emph{Izv. Math.} \textbf{64} (2000), 1217--1269.
+\bibitem{schmidt} W. M. Schmidt, \emph{Diophantine Approximation}, Lecture Notes in Math. 785, Springer, 1980.
+\bibitem{evertse} J.-H. Evertse, \href{https://pub.math.leidenuniv.nl/~evertsejh/dio19-7.pdf}{The Subspace Theorem}, lecture notes, Chapter~7.
+\end{thebibliography}
+\endgroup
+\end{document}

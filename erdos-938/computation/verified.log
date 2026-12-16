@@ -1,0 +1,20 @@
+Checked 100
+Checked 200
+Checked 300
+Checked 400
+Checked 500
+Checked 600
+Verified 643 distinct triples in 40 rational scaling classes, 1 pairwise coprime. Maximum last term 799367054497534554285947871371573952
+Admissible under the step bound, rejected, accepted: 1921 1278 643
+Squareless triples, classes containing one: 73 12
+Squareless at forced minimum (s, center): [(174, 42230465774654936724), (10570, 402289094230301557516409833500), (26, 414733275605497651675286029224147864)]
+Pairwise coprime: [(3662032800787812350527383, 3662032800788980837313672, 3662032800790149324099961)]
+exponent   count   classes
+19 346 16
+20 451 17
+22 483 22
+24 553 25
+26 571 28
+30 602 32
+33 638 36
+36 643 40
